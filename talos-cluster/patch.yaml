@@ -4,3 +4,9 @@ cluster:
       name: none
   proxy:
     disabled: true
+  allowSchedulingOnControlPlanes: true
+machine:
+  time:
+    servers:
+      - time.cloudflare.com    
+  

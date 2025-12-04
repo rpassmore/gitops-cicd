@@ -44,6 +44,10 @@ hubble:
   ui:
     enabled: true
     rollOutPods: true
+gatewayAPI:
+  enabled: true
+  enableAlpn: true
+  enableAppProtocol: true
 
   # From the talos dockumentaion, translated fro helm cli settings 
   # --set ipam.mode=kubernetes \
