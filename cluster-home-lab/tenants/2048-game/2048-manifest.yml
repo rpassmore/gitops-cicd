@@ -1,0 +1,109 @@
+# Setup a K8s 2048 Game Example
+# See the guide linked below
+apiVersion: v1
+kind: Service
+metadata:
+  name: game-2048
+  namespace: ngrok-hello
+spec:
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+  selector:
+    app: game-2048
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: game-2048
+  namespace: ngrok-hello
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: game-2048
+  template:
+    metadata:
+      labels:
+        app: game-2048
+    spec:
+      containers:
+        - name: backend
+          image: alexwhen/docker-2048
+          ports:
+            - name: http
+              containerPort: 80
+# ---
+# kind: NgrokModuleSet
+# apiVersion: ingress.k8s.ngrok.com/v1alpha1
+# metadata:
+#   name: ngrok-module-set
+# modules:
+#   oauth:
+#     google:
+#       optionsPassthrough: false
+#       inactivityTimeout: 4h
+#       maximumDuration: 24h
+#       authCheckInterval: 1h
+#       emailAddresses: ["rpassmore@gmail.com"]
+---
+# ngrok Ingress Controller Configuration
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: game-2048-ingress
+  namespace: ngrok-hello
+  # annotations:
+  #   k8s.ngrok.com/modules: ngrok-module-set
+spec:
+  ingressClassName: ngrok
+  rules:
+    - host: dory-communal-weekly.ngrok-free.app
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: game-2048
+                port:
+                  number: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ngrok-game
+  namespace: ngrok-hello
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: PathPrefix(`/game`)
+      kind: Rule
+      services:
+        - name: game-2048
+          port: 80
+      middlewares:
+        - name: traefik-forward-auth
+# ---
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   annotations:
+#     traefik.ingress.kubernetes.io/router.entrypoints: web
+#   name: game-ingress
+#   namespace: ngrok-hello
+# spec:
+#   ingressClassName: traefik
+#   rules:
+#     - http:
+#         paths:
+#           - backend:
+#               service:
+#                 name: game-2048
+#                 port:
+#                   number: 80
+#             path: /game
+#             pathType: Prefix
+  

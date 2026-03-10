@@ -1,0 +1,24 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: grafana-dashboards-kubernetes
+  namespace: monitoring
+spec:
+  interval: 1m0s
+  ref:
+    branch: master
+  url: https://github.com/rpassmore/grafana-dashboards-kubernetes
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: grafana-dashboards-kubernetes
+  namespace: monitoring
+spec:
+  interval: 10m0s
+  path: ./
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: grafana-dashboards-kubernetes
+  wait: true
