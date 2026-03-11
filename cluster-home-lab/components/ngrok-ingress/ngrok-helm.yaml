@@ -14,14 +14,10 @@ metadata:
   namespace: ngrok-ingress
 spec:
   interval: 10m0s
-  chart:
-    spec:
-      chart: kubernetes-ingress-controller
-      sourceRef:
-        kind: HelmRepository
-        name: ngrok-ingress
-        namespace: ngrok-ingress
-      interval: 1h0s
+  chartRef:
+    kind: HelmChart
+    name: ngrok-ingress-controller
+    namespace: flux-system
   install:
     createNamespace: true
     remediation:
