@@ -3,5 +3,5 @@ kind: Kustomization
 resources:
   # - hashicorp-vault/vault-helm.yaml
   # - monitoring/grafana-dashboards-ks.yaml
-  - ngrok-ingress/ngrok-helm.yaml
+  # - ngrok-ingress/ngrok-helm.yaml
   - traefik-ingress/traefik-helm.yaml
